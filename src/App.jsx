@@ -7,6 +7,7 @@ import Commod from "./components/Commod"
 import Impact from "./components/Impact"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
+import Partener from "./components/Partener"
 import Support from "./components/Support"
 
 const App = () => {
@@ -18,8 +19,9 @@ const App = () => {
     <About/>
     <Business/>
     <Commod/>
-    <Impact/>
     <Support/>
+    <Impact/>
+    <Partener/>
     <Contact/>
     <Footer/>
 
