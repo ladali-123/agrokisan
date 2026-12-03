@@ -9,6 +9,8 @@ import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import Partener from "./components/Partener"
 import Support from "./components/Support"
+import Value from "./components/Value"
+import Serve from "./components/Serve"
 
 const App = () => {
   return (
@@ -17,6 +19,8 @@ const App = () => {
     <Home/>
     <Header/>
     <About/>
+    <Value/>
+    <Serve/>
     <Business/>
     <Commod/>
     <Support/>
