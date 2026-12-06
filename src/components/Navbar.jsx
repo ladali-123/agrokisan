@@ -1,22 +1,18 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronDown, ArrowRight } from "lucide-react";
 import logo from "../assets/logo.png";
 
-// Menu: Company, Solutions, Our Brand (dropdown) + Contact Us (simple link)
+// Menu: Home, Company (link), Solutions + Our Brand (dropdown), Get in Touch (button)
 // NOTE: `id` wahi rakhna jo tumhare page ke section ke id hain
 const NAV_ITEMS = [
-  {
-    label: "Company",
-    children: [
-      { label: "About Us", id: "about" },
-      { label: "Contact Us", id: "contact" },
-    ],
-  },
+  { label: "Home", to: "/" },
+  { label: "Company", to: "/about" },
   {
     label: "Solutions",
     children: [
-      { label: "Precision Farming Technology", id: "precision-farming" },
-      { label: "Post-Harvest Chain", id: "post-harvest" },
+      { label: "Post Harvest Value Chain", id: "post-harvest" },
+      { label: "Precision Farming Solutions", id: "precision-farming" },
     ],
   },
   {
@@ -26,10 +22,9 @@ const NAV_ITEMS = [
       { label: "Flavoured Makhana", id: "flavoured-makhana" },
     ],
   },
-  { label: "Contact Us", id: "contact" },
 ];
 
-const IDS = [...new Set(NAV_ITEMS.flatMap((i) => (i.children ? i.children.map((c) => c.id) : [i.id])))];
+const IDS = [...new Set(NAV_ITEMS.flatMap((i) => (i.children ? i.children.map((c) => c.id) : [])))];
 
 // Scroll karne par jo section screen ke beech me ho uska id
 function useActiveSection(ids) {
@@ -52,6 +47,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false); // mobile/tablet drawer
   const [expanded, setExpanded] = useState(null); // drawer me khula hua dropdown
   const active = useActiveSection(IDS);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setOpen(false);
@@ -79,9 +75,9 @@ export default function Navbar() {
       <header className="sticky top-0 z-50 bg-white shadow-sm">
         <nav className="flex h-[86px] w-full items-center justify-between pl-9 pr-11 sm:pl-11 sm:pr-[52px] xl:pl-[60px] xl:pr-[100px] 2xl:pr-[132px]" aria-label="Main">
           {/* Left: logo */}
-          <a href="#home" className="flex shrink-0 items-center" aria-label="AgroKisan home">
+          <Link to="/" className="flex shrink-0 items-center" aria-label="AgroKisan home">
             <img src={logo} alt="AgroKisan" className="h-10 w-auto sm:h-11" />
-          </a>
+          </Link>
 
           {/* Mobile hamburger */}
           <button
@@ -148,7 +144,7 @@ export default function Navbar() {
                       {/* Dropdown panel: mobile me accordion, xl pe hover/focus se khulta hai */}
                       <ul
                         className={`${isOpen ? "block" : "hidden"} ml-3 border-l-2 border-green-200 pl-2
-                          xl:ml-0 xl:block xl:min-w-[210px] xl:rounded-xl xl:border xl:border-green-100 xl:bg-white xl:p-2 xl:shadow-xl xl:shadow-green-900/10
+                          xl:ml-0 xl:block xl:min-w-[230px] xl:rounded-xl xl:border xl:border-green-100 xl:bg-white xl:p-2 xl:shadow-xl xl:shadow-green-900/10
                           xl:invisible xl:absolute xl:left-0 xl:top-full xl:z-50 xl:translate-y-1 xl:opacity-0 xl:transition xl:duration-200
                           xl:group-hover:visible xl:group-hover:translate-y-0 xl:group-hover:opacity-100
                           xl:group-focus-within:visible xl:group-focus-within:translate-y-0 xl:group-focus-within:opacity-100`}
@@ -156,7 +152,7 @@ export default function Navbar() {
                         {item.children.map((c) => (
                           <li key={c.label}>
                             <a
-                              href={`#${c.id}`}
+                              href={`/#${c.id}`}
                               onClick={close}
                               className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors hover:bg-green-50 hover:text-green-800 xl:whitespace-nowrap ${
                                 c.id === active ? "text-green-800" : "text-gray-800"
@@ -174,17 +170,22 @@ export default function Navbar() {
                 /* Simple link */
                 return (
                   <li key={item.label}>
-                    <a href={`#${item.id}`} onClick={close} className={topLinkCls(item.id === active)}>
+                    <Link
+                      to={item.to}
+                      onClick={close}
+                      aria-current={pathname === item.to ? "page" : undefined}
+                      className={topLinkCls(pathname === item.to)}
+                    >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
             </ul>
 
-            {/* CTA */}
-            <a
-              href="#contact"
+            {/* Get in Touch (last item, button) */}
+            <Link
+              to="/contact"
               onClick={close}
               className="mt-4 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green-900 px-5 py-2.5 text-[14px] font-semibold text-white transition hover:bg-green-800 xl:ml-2 xl:mt-0 xl:w-auto"
             >
@@ -192,7 +193,7 @@ export default function Navbar() {
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-green-900">
                 <ArrowRight className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
               </span>
-            </a>
+            </Link>
           </div>
         </nav>
       </header>

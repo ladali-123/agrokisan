@@ -3,8 +3,8 @@ import { Tractor, MapPin, Package, Users } from "lucide-react";
 
 const STATS = [
   { icon: Tractor, value: 5000, suffix: "+", label: "Farmers" },
-  { icon: MapPin, value: 5, suffix: "", label: "Districts" },
-  { icon: Package, value: 5, suffix: "", label: "Products" },
+  { icon: MapPin, value: 10, suffix: "+", label: "Districts" },
+  { icon: Package, value: 10, suffix: "+", label: "Products" },
   { icon: Users, value: 6, suffix: "", label: "FPOs" },
 ];
 

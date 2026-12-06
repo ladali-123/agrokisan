@@ -12,38 +12,38 @@ const SOLUTIONS = [
     icon: Store,
     image: value1,
     title: "Digital Agriculture Marketplace",
-    text: "A technology-enabled platform facilitating connections between farmers, FPOs, traders, processors and institutional buyers for efficient agricultural commodity trading and market access.",
+    text: "A digital platform connecting farmers, FPOs, suppliers and buyers for seamless commodity trading.",
   },
   {
     icon: Truck,
     image: value2,
-    title: "Agricultural Commodity Supply Chain",
-    text: "Facilitating commodity aggregation, procurement, quality assessment, logistics coordination and B2B supply chain management.",
+    title: "Agricultural Supply Chain",
+    text: "Simplifying commodity aggregation, procurement, quality management and logistics.",
   },
   {
     icon: Handshake,
     image: value3,
-    title: "Market Linkage & Buyer Connections",
-    text: "Connecting farmers and FPOs with wholesalers, processors, exporters, food manufacturers, retailers and institutional buyers.",
+    title: "Market Linkages",
+    text: "Connecting farmers and FPOs with buyers and creating better market opportunities.",
   },
   {
     icon: Factory,
     image: value4,
     title: "Value Addition & Processing",
-    text: "Promoting agricultural processing, grading, sorting, packaging and value-added product development to improve commodity value realization.",
+    text: "Promoting grading, sorting, packaging and processing to enhance commodity value.",
   },
   {
     icon: Laptop,
     image: value5,
     title: "Digital Solutions for Agribusinesses",
-    text: "Providing technology-enabled solutions for procurement management, supplier discovery, commodity sourcing, transaction coordination and supply chain visibility.",
+    text: "Enabling smarter procurement, supplier discovery and efficient supply chain management.",
   },
 ];
 
 export default function Solutions() {
   return (
     <section id="solutions" className="scroll-mt-[89px] bg-green-50/70">
-      <div className="mx-auto max-w-[1400px] px-6 py-8 sm:px-8 lg:py-10 xl:px-12">
+      <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-8 lg:py-14 xl:px-8">
         {/* Heading (center) */}
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-green-900 via-green-800 to-green-600 bg-clip-text text-2xl font-bold tracking-tight text-transparent sm:text-3xl lg:text-4xl">
@@ -54,29 +54,29 @@ export default function Solutions() {
         </div>
 
         {/* Cards: mobile 1, tablet 2, laptop 3, bade screen pe 5. Aakhri row hamesha beech me */}
-        <ul className="mt-6 flex flex-wrap justify-center gap-4 lg:mt-8 lg:gap-5">
+        <ul className="mt-8 flex flex-wrap justify-center gap-4 lg:mt-10">
           {SOLUTIONS.map(({ icon: Icon, image, title, text }) => (
             <li
               key={title}
-              className="group relative w-full overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-900/10 sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-13.4px)] xl:w-[calc(20%-16px)]"
+              className="group relative w-full overflow-hidden rounded-2xl border border-green-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-900/10 sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-10.67px)] xl:w-[calc(20%-12.8px)]"
             >
-              {/* Pic: card ke neeche chipki, uska upar ka white fade text ke neeche tak aata hai */}
+              {/* Pic: card ke neeche, poori shape me (crop/zoom nahi). Text isi ke upar likha hai */}
               <img
                 src={image}
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-28 w-full object-cover object-bottom"
+                className="absolute inset-x-0 bottom-0 block h-auto w-full"
               />
 
-              {/* Text: pic ke upar (z-10), neeche ki padding kam taaki gap na bane */}
-              <div className="relative z-10 px-4 pb-14 pt-3 text-center">
+              {/* Text: pic ke andar (upar), pb-[26%] se hare hisse pe nahi aata aur card thoda lamba hota hai */}
+              <div className="relative z-10 px-4 pb-[26%] pt-5 text-center">
                 {/* Halka outline icon (fill nahi) */}
                 <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-green-700 ring-1 ring-green-200 transition duration-300 group-hover:scale-110">
                   <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
 
                 <h3 className="mt-2 text-[17px] font-bold leading-snug text-green-900">{title}</h3>
-                <p className="mt-1.5 text-sm font-medium leading-relaxed text-gray-800">{text}</p>
+                <p className="mt-3.5 text-sm font-medium leading-relaxed text-gray-800">{text}</p>
               </div>
             </li>
           ))}

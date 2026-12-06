@@ -1,35 +1,32 @@
+
 import { MapPin, Phone, Navigation } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo1 from "../assets/logo1.png";
 
 const LINKS = [
-  { label: "Home", id: "home" },
-  { label: "About Us", id: "about" },
-  { label: "Our Businesses", id: "businesses" },
-  { label: "Our Commodities", id: "commodities" },
-  { label: "Our Impact", id: "impact" },
-  { label: "Our Partners", id: "partners" },
-  { label: "Our Investors", id: "investors" },
-  { label: "Our Supporters", id: "supporters" },
-  { label: "Meet Our Team", id: "team" },
-  { label: "Contact Us", id: "contact" },
+  { label: "Home", to: "/" },
+  { label: "Company", to: "/about" },
+  { label: "Post Harvest Value Chain", id: "post-harvest" },
+  { label: "Precision Farming Solutions", id: "precision-farming" },
+  { label: "Raw Makhana", id: "raw-makhana" },
+  { label: "Flavoured Makhana", id: "flavoured-makhana" },
+  { label: "Get in Touch", to: "/contact" },
 ];
 
 const LEGAL = ["Privacy Policy", "Terms & Conditions"];
 
 const ADDRESS =
   "Biscomaun Bhawan, 9th Floor, Ali Nagar Colony, Salimpur Ahra, Golambar, Patna, Bihar 800001";
+
 const PHONE_DISPLAY = "77530 36660";
 const PHONE_LINK = "tel:+917753036660";
 
-// Map iframe: isi address se khulta hai (Google Maps ka embed link)
 const MAP_SRC =
   "https://www.google.com/maps?q=Biscomaun+Bhavan,+Ali+Nagar+Colony,+Salimpur+Ahra,+Golambar,+Patna,+Bihar+800001&output=embed";
 
-// "Get Directions" link: Google Maps me khulta hai
 const DIRECTIONS_LINK =
   "https://www.google.com/maps/dir//Biscomaun+Bhavan,+Ali+Nagar+Colony,+Salimpur+Ahra,+Golambar,+Patna,+Bihar+800001";
 
-// Social links: asli URLs milne par href badal dena
 const SOCIALS = [
   {
     label: "LinkedIn",
@@ -56,7 +53,9 @@ const SOCIALS = [
   {
     label: "Facebook",
     href: "#",
-    icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
+    icon: (
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    ),
   },
   {
     label: "YouTube",
@@ -74,11 +73,13 @@ export default function Footer() {
   return (
     <footer className="bg-green-950 text-green-50">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-6 py-12 sm:px-8 lg:grid-cols-[1.1fr_1fr_1.2fr] lg:gap-12 lg:py-14 xl:px-12">
-        {/* Col 1: logo, tagline, contact, social */}
+
+        {/* Col 1: Logo, Tagline, Contact, Social */}
         <div>
-          <a href="#home" aria-label="AgroKisan home" className="inline-block">
+          <Link to="/" aria-label="AgroKisan home" className="inline-block">
             <img src={logo1} alt="AgroKisan" className="h-11 w-auto sm:h-12" />
-          </a>
+          </Link>
+
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-green-50 sm:text-base">
             Transforming Agriculture Through Technology, Strengthening Value Chains Through Innovation.
           </p>
@@ -88,6 +89,7 @@ export default function Footer() {
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-lime-400" aria-hidden="true" />
               <span className="max-w-xs leading-relaxed">{ADDRESS}</span>
             </li>
+
             <li className="flex items-center gap-3">
               <Phone className="h-5 w-5 shrink-0 text-lime-400" aria-hidden="true" />
               <a href={PHONE_LINK} className="transition hover:text-lime-300">
@@ -96,7 +98,7 @@ export default function Footer() {
             </li>
           </ul>
 
-          {/* Social media */}
+          {/* Social Media */}
           <ul className="mt-6 flex items-center gap-3" aria-label="Social media">
             {SOCIALS.map((s) => (
               <li key={s.label}>
@@ -123,29 +125,45 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 2: quick links */}
+        {/* Col 2: Quick Links */}
         <nav aria-label="Footer">
           <h3 className="text-lg font-bold text-white">Quick Links</h3>
-          <span className="mt-2 block h-1 w-12 rounded-full bg-lime-400" aria-hidden="true" />
+
+          <span
+            className="mt-2 block h-1 w-12 rounded-full bg-lime-400"
+            aria-hidden="true"
+          />
+
           <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:text-base">
             {LINKS.map((l) => (
-              <li key={l.id}>
-                <a href={`#${l.id}`} className="transition hover:text-lime-300">
-                  {l.label}
-                </a>
+              <li key={l.to || l.id}>
+                {l.to ? (
+                  <Link to={l.to} className="transition hover:text-lime-300">
+                    {l.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={`/#${l.id}`}
+                    className="transition hover:text-lime-300"
+                  >
+                    {l.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Col 3: map (right), frame ke saath */}
+        {/* Col 3: Find Us / Map */}
         <div>
           <h3 className="text-lg font-bold text-white">Find Us</h3>
-          <span className="mt-2 block h-1 w-12 rounded-full bg-lime-400" aria-hidden="true" />
 
-          {/* Frame: patla bright green border, andar gehra green gap */}
-          <div className="mt-5 rounded-2xl border border-lime-400 
-          shadow-lg shadow-black/30 sm:p-1">
+          <span
+            className="mt-2 block h-1 w-12 rounded-full bg-lime-400"
+            aria-hidden="true"
+          />
+
+          <div className="mt-5 rounded-2xl border border-lime-400 shadow-lg shadow-black/30 sm:p-1">
             <div className="overflow-hidden rounded-xl">
               <iframe
                 title="AgroKisan office location"
@@ -170,10 +188,12 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom Bar */}
       <div className="border-t border-green-800">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-6 py-5 text-center text-xs sm:px-8 sm:text-sm md:flex-row md:text-left xl:px-12">
+
           <p>&copy; 2026 AgroKisan. All Rights Reserved.</p>
+
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {LEGAL.map((t) => (
               <li key={t}>
@@ -183,7 +203,9 @@ export default function Footer() {
               </li>
             ))}
           </ul>
+
           <p>AgroKisan &bull; Innovate &bull; Grow &bull; Prosper</p>
+
         </div>
       </div>
     </footer>

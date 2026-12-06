@@ -1,73 +1,95 @@
-import hero from "../assets/hero.png";
+import { useEffect, useRef } from "react";
+import { ChevronDown, ArrowRight } from "lucide-react";
+import heroVideo from "../assets/hero.mp4";
+
+// 1 = normal speed, 0.6 = dheere. Aur dheere chahiye to 0.5 ya 0.4 kar do
+const PLAYBACK_RATE = 0.6;
 
 export default function Hero() {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const slow = () => {
+      v.playbackRate = PLAYBACK_RATE;
+    };
+    slow();
+    v.addEventListener("loadedmetadata", slow);
+    v.addEventListener("play", slow);
+    return () => {
+      v.removeEventListener("loadedmetadata", slow);
+      v.removeEventListener("play", slow);
+    };
+  }, []);
+
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[460px] scroll-mt-[89px] items-center overflow-hidden bg-white sm:min-h-[500px] lg:block lg:min-h-0"
+      className="relative isolate flex min-h-[460px] scroll-mt-[89px] items-center justify-center overflow-hidden bg-green-950 sm:min-h-[520px] lg:min-h-[calc(100dvh-89px-40px)]"
     >
-      {/* Mobile aur tablet: pic ka right part, bina blur ke, poore section ke peeche */}
-      <img
-        src={hero}
-        alt=""
+      {/* Background video: poore section ko cover karta hai, dheere chalta hai */}
+      <video
+        ref={videoRef}
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        src={heroVideo}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
         aria-hidden="true"
-        className="absolute inset-0 -z-10 h-full w-full object-cover object-right lg:hidden"
       />
 
-      {/* Desktop: pic apni asli shape me (crop/zoom nahi), text uske upar */}
-      <img
-        src={hero}
-        alt="Farmers, FPOs and buyers connecting at an agricultural market with a tablet"
-        className="hidden h-auto w-full lg:block"
+      {/* Halka green overlay: upar-neeche thoda gehra, beech me bhi text ke liye thoda gehra */}
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-green-900/60 via-green-900/50 to-green-900/60"
+        aria-hidden="true"
       />
 
-      {/* Text: desktop pe pic ke upar left me, vertically center. Mobile/tablet pe pic ke upar */}
-      <div className="relative w-full lg:absolute lg:inset-0 lg:flex lg:items-center">
-        <div className="mx-auto w-full max-w-[1400px] px-4 py-8 sm:px-8 lg:px-8 lg:py-0 xl:px-12">
-          {/* Mobile/tablet: text white panel ke andar (visibility ke liye). Desktop: panel nahi */}
-          <div className="max-w-xl rounded-2xl bg-white/85 p-5 shadow-lg backdrop-blur-sm sm:p-7 md:max-w-[660px] lg:max-w-[50%] lg:rounded-none lg:bg-transparent lg:p-0 lg:pl-4 lg:shadow-none lg:backdrop-blur-none">
-            {/* md se upar teen lines: har hissa alag line pe, key words green me */}
-            <h1 className="text-3xl font-bold leading-tight tracking-tight text-green-900 md:text-4xl lg:text-[27px] xl:text-4xl">
-              <span className="md:block">Enhancing Agricultural Value </span>
-              <span className="md:block">
-                Through Efficient <span className="text-green-700">Post-Harvest</span>{" "}
-              </span>
-              <span className="md:block">
-                Management and <span className="text-green-700">Market Linkages</span>
-              </span>
-            </h1>
+      {/* Center: pill + tagline + line + button */}
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center px-6 pb-16 pt-10 text-center sm:px-8 xl:px-12">
+        <p className="inline-flex items-center gap-2 rounded-full border border-white bg-green-900/80 px-4 py-1.5 text-xs font-semibold tracking-widest text-white sm:text-sm">
+          <span className="h-2 w-2 rounded-full bg-lime-400" aria-hidden="true" />
+          INNOVATE &bull; GROW &bull; PROSPER
+        </p>
 
-            {/* Heading ke neeche patli green line */}
-            <span
-              className="mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-green-800 to-green-500 lg:mt-4 xl:mt-6 xl:w-24"
-              aria-hidden="true"
-            />
+        {/* Dohra shadow: ek tight (edge saaf), ek soft (glow) */}
+        <h1 className="mt-5 max-w-4xl text-2xl font-extrabold uppercase leading-snug tracking-wide
+         text-white [text-shadow:0_2px_3px_rgba(0,30,10,0.9),0_4px_22px_rgba(0,30,10,0.85)] sm:text-3xl 
+         lg:text-4xl lg:leading-snug">
+          <span className="md:block">Simplifying Agricultural Value Chain </span>
+          <span className="md:block">
+            Through <span className="text-lime-200">Technology &amp; Innovation.</span>
+          </span>
+        </h1>
 
-            <p className="mt-7 max-w-lg border-l-4 border-green-600 pl-4 text-left text-base leading-relaxed text-gray-800 sm:text-justify sm:text-lg lg:mt-6 lg:pl-3 lg:text-sm xl:mt-8 xl:pl-4 xl:text-base 2xl:text-lg">
-              A technology-enabled platform facilitating connections between farmers, FPOs, traders, processors and
-              institutional buyers for efficient agricultural commodity trading and market access.
-            </p>
+        {/* Heading ke neeche patli green line */}
+        <span className="mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-green-500 to-lime-400" aria-hidden="true" />
 
-            <div className="mt-9 flex flex-wrap gap-3 lg:mt-7 xl:mt-10">
-              <a
-                href="#businesses"
-                className="inline-flex items-center gap-2 rounded-full bg-green-800 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-green-900/25 transition hover:-translate-y-0.5 hover:bg-green-900 sm:text-base lg:px-5 lg:py-2 lg:text-sm xl:px-6 xl:py-3 xl:text-base"
-              >
-                Explore Our Solutions
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center rounded-full border-2 border-green-800 bg-white px-6 py-3 text-sm font-semibold text-green-800 transition hover:-translate-y-0.5 hover:bg-green-50 sm:text-base lg:px-5 lg:py-2 lg:text-sm xl:px-6 xl:py-3 xl:text-base"
-              >
-                Partner With Us
-              </a>
-            </div>
-          </div>
-        </div>
+        {/* Button: thodi kam height, thoda neeche (mt-8) */}
+        <a
+  href="#contact"
+  className="group mt-8 inline-flex items-center gap-3 rounded-full border-2 border-white
+   bg-gradient-to-r from-green-800 to-green-600 py-1.5 pl-7 pr-1.5 text-sm font-semibold tracking-wide text-white
+   shadow-lg shadow-black/30 transition duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-green-500
+   hover:shadow-xl sm:py-2 sm:text-base"
+>
+  Partner With Us
+  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-lime-300 text-green-900 transition duration-300 group-hover:translate-x-0.5 group-hover:bg-lime-200 sm:h-9 sm:w-9">
+    <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+  </span>
+</a>
       </div>
+
+      {/* Scroll arrow (neeche beech me) */}
+      <a
+        href="#about"
+        aria-label="Scroll down"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white hover:text-lime-300"
+      >
+        <ChevronDown className="h-7 w-7 animate-bounce" aria-hidden="true" />
+      </a>
     </section>
   );
 }
