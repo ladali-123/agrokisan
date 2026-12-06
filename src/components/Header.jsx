@@ -4,8 +4,8 @@ import { Tractor, MapPin, Package, Users } from "lucide-react";
 const STATS = [
   { icon: Tractor, value: 5000, suffix: "+", label: "Farmers" },
   { icon: MapPin, value: 10, suffix: "+", label: "Districts" },
-  { icon: Package, value: 10, suffix: "+", label: "Products" },
-  { icon: Users, value: 6, suffix: "", label: "FPOs" },
+  { icon: Package, value: 8, suffix: "+", label: "Products" },
+  { icon: Users, value: 10, suffix: "+", label: "FPOs" },
 ];
 
 // Screen pe aane par number 0 se value tak gina jata hai (ek hi baar)

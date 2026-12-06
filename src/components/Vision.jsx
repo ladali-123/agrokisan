@@ -1,5 +1,5 @@
 
-import { Eye, Target, Sprout } from "lucide-react";
+import { Eye, Target,  } from "lucide-react";
 
 const VALUES = [
   {
@@ -34,10 +34,7 @@ export default function MissionVision() {
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-green-800">
-            <Sprout size={14} />
-            Who We Are
-          </span>
+          
 
           <h2 className="mt-3 bg-gradient-to-r from-green-950 via-green-800
            to-green-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
@@ -46,10 +43,7 @@ export default function MissionVision() {
 
           <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-green-800 to-green-400" />
 
-          <p className="mt-3 text-sm leading-6 text-gray-600 sm:text-base">
-            Driving agricultural transformation through innovation,
-            technology and sustainable growth.
-          </p>
+         
         </div>
 
         {/* Vision & Mission Cards */}

@@ -9,6 +9,7 @@ import Value from "./components/Value"
 import Serve from "./components/Serve"
 import About from "./components/About"
 import Contact from "./components/Contact"
+import Founder from "./components/Founder"
 
 const HomePage = () => (
   <>
@@ -18,6 +19,7 @@ const HomePage = () => (
     <Value />
     <Serve />
     <Support />
+    <Founder/>
   </>
 )
 

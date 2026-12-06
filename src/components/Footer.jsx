@@ -16,10 +16,11 @@ const LINKS = [
 const LEGAL = ["Privacy Policy", "Terms & Conditions"];
 
 const ADDRESS =
-  "Biscomaun Bhawan, 9th Floor, Ali Nagar Colony, Salimpur Ahra, Golambar, Patna, Bihar 800001";
+  "Startup Hub, 9th Floor, Biscoman Tower, Gandhi Maidan, Patna 800001, Bihar";
 
-const PHONE_DISPLAY = "77530 36660";
-const PHONE_LINK = "tel:+917753036660";
+const PHONE_DISPLAY = "8090163567 / 6207343613";
+const PHONE_LINK = "tel:+918090163567";
+const SECOND_PHONE_LINK = "tel:+916207343613";
 
 const MAP_SRC =
   "https://www.google.com/maps?q=Biscomaun+Bhavan,+Ali+Nagar+Colony,+Salimpur+Ahra,+Golambar,+Patna,+Bihar+800001&output=embed";
@@ -85,16 +86,39 @@ export default function Footer() {
           </p>
 
           <ul className="mt-6 space-y-3 text-sm sm:text-base">
+            {/* Address */}
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-lime-400" aria-hidden="true" />
+              <MapPin
+                className="mt-0.5 h-5 w-5 shrink-0 text-lime-400"
+                aria-hidden="true"
+              />
               <span className="max-w-xs leading-relaxed">{ADDRESS}</span>
             </li>
 
+            {/* Phone Numbers */}
             <li className="flex items-center gap-3">
-              <Phone className="h-5 w-5 shrink-0 text-lime-400" aria-hidden="true" />
-              <a href={PHONE_LINK} className="transition hover:text-lime-300">
-                {PHONE_DISPLAY}
-              </a>
+              <Phone
+                className="h-5 w-5 shrink-0 text-lime-400"
+                aria-hidden="true"
+              />
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={PHONE_LINK}
+                  className="whitespace-nowrap transition hover:text-lime-300"
+                >
+                  8090163567
+                </a>
+
+                <span>/</span>
+
+                <a
+                  href={SECOND_PHONE_LINK}
+                  className="whitespace-nowrap transition hover:text-lime-300"
+                >
+                  6207343613
+                </a>
+              </div>
             </li>
           </ul>
 
@@ -192,7 +216,7 @@ export default function Footer() {
       <div className="border-t border-green-800">
         <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-6 py-5 text-center text-xs sm:px-8 sm:text-sm md:flex-row md:text-left xl:px-12">
 
-          <p>&copy; 2026 AgroKisan. All Rights Reserved.</p>
+          <p>&copy; Krishi Samriddhi Solutions Pvt. Ltd.</p>
 
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {LEGAL.map((t) => (
@@ -203,8 +227,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-
-          <p>AgroKisan &bull; Innovate &bull; Grow &bull; Prosper</p>
 
         </div>
       </div>
