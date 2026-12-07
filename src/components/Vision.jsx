@@ -1,5 +1,5 @@
 
-import { Eye, Target,  } from "lucide-react";
+import { Eye, Target } from "lucide-react";
 
 const VALUES = [
   {
@@ -33,17 +33,11 @@ export default function MissionVision() {
 
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
-
-          
-
-          <h2 className="mt-3 bg-gradient-to-r from-green-950 via-green-800
-           to-green-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
+          <h2 className="mt-3 bg-gradient-to-r from-green-950 via-green-800 to-green-600 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-4xl">
             Our Vision & Mission
           </h2>
 
           <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-green-800 to-green-400" />
-
-         
         </div>
 
         {/* Vision & Mission Cards */}
@@ -58,14 +52,14 @@ export default function MissionVision() {
                 className={`group relative overflow-hidden rounded-2xl border p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-7 lg:p-8 ${
                   isVision
                     ? "border-green-900 bg-gradient-to-br from-green-950 via-green-900 to-green-800 text-white"
-                    : "border-green-100 bg-white/95 text-green-950 hover:border-green-300"
+                    : "border-green-900 bg-gradient-to-br from-green-950 via-green-900 to-green-800 text-white hover:border-green-700"
                 }`}
               >
 
                 {/* Decorative Circle */}
                 <div
                   className={`absolute -right-10 -top-10 h-32 w-32 rounded-full ${
-                    isVision ? "bg-white/5" : "bg-green-50"
+                    isVision ? "bg-white/5" : "bg-white/5"
                   }`}
                 />
 
@@ -76,7 +70,7 @@ export default function MissionVision() {
                     className={`flex h-12 w-12 items-center justify-center rounded-xl shadow-sm ring-1 transition-transform duration-300 group-hover:scale-110 ${
                       isVision
                         ? "bg-gradient-to-br from-green-400/30 via-emerald-300/20 to-lime-200/20 text-green-100 ring-white/20"
-                        : "bg-gradient-to-br from-green-100 via-emerald-50 to-lime-100 text-green-800 ring-green-200"
+                        : "bg-gradient-to-br from-green-400/30 via-emerald-300/20 to-lime-200/20 text-green-100 ring-white/20"
                     }`}
                   >
                     <Icon size={24} strokeWidth={1.7} />
@@ -85,7 +79,7 @@ export default function MissionVision() {
                   {/* Title */}
                   <h3
                     className={`mt-4 text-xl font-bold tracking-tight sm:text-2xl ${
-                      isVision ? "text-white" : "text-green-950"
+                      isVision ? "text-white" : "text-white"
                     }`}
                   >
                     {title}
@@ -94,14 +88,14 @@ export default function MissionVision() {
                   {/* Accent Line */}
                   <span
                     className={`mt-2 block h-1 w-10 rounded-full ${
-                      isVision ? "bg-green-300" : "bg-green-600"
+                      isVision ? "bg-green-300" : "bg-green-300"
                     }`}
                   />
 
                   {/* Description */}
                   <p
                     className={`mt-4 text-sm leading-7 sm:text-[15px] ${
-                      isVision ? "text-green-50/90" : "text-gray-600"
+                      isVision ? "text-green-50/90" : "text-green-50/90"
                     }`}
                   >
                     {text}

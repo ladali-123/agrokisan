@@ -10,6 +10,7 @@ import Serve from "./components/Serve"
 import About from "./components/About"
 import Contact from "./components/Contact"
 import Founder from "./components/Founder"
+import Brand from "./components/Brand"
 
 const HomePage = () => (
   <>
@@ -32,6 +33,7 @@ const App = () => {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/brand" element={<Brand/>}/>
       </Routes>
       <Footer />
     </BrowserRouter>

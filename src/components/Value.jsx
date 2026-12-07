@@ -1,11 +1,4 @@
-
-import {
-  Sprout,
-  Store,
-  Truck,
-  Handshake,
-  Factory,
-} from "lucide-react";
+import {  Store, Truck, Handshake, Factory } from "lucide-react";
 
 import value1 from "../assets/value1.png";
 import value2 from "../assets/value2.png";
@@ -45,68 +38,62 @@ export default function Solutions() {
   return (
     <section
       id="solutions"
-      className="scroll-mt-[89px] bg-green-50/70"
+      className="scroll-mt-[89px] relative overflow-hidden bg-gradient-to-b from-[#f1f8f1] via-white to-[#edf6ed]"
     >
-      <div className="mx-auto max-w-[1400px] px-6 py-14 sm:px-8 lg:py-16 xl:px-8">
+      {/* Background Decorations */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-green-200/30 blur-[100px]" />
 
-        {/* Heading */}
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-emerald-200/30 blur-[110px]" />
+
+      <div className="relative mx-auto max-w-[1400px] px-6 py-12 sm:px-8 xl:px-10">
+
+        {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-green-900 via-green-800 to-green-600 bg-clip-text text-2xl font-bold tracking-tight text-transparent sm:text-3xl lg:text-4xl">
-            <Sprout
-              className="h-6 w-6 shrink-0 text-green-700 sm:h-8 sm:w-8"
-              aria-hidden="true"
-            />
+
+        
+
+          <h2 className="mt-5 bg-gradient-to-r from-green-950 via-green-800 to-green-600 bg-clip-text
+           text-3xl font-bold leading-tight tracking-tight text-transparent sm:text-4xl lg:text-[40px]">
             {TITLE}
           </h2>
 
-          <span
-            className="mx-auto mt-3 block h-1 w-20 rounded-full bg-gradient-to-r from-green-800 to-green-400"
-            aria-hidden="true"
-          />
+          <span className="mx-auto mt-5 block h-1 w-20 rounded-full bg-gradient-to-r from-green-800 to-green-400" />
 
-        
+          
         </div>
 
-        {/* Solution Cards */}
-        <ul className="mt-9 flex flex-wrap justify-center gap-5 lg:mt-11">
+        {/* Cards */}
+        <div className="mt-10 mb-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {SOLUTIONS.map(({ icon: Icon, image, title, text }) => (
-            <li
+            <article
               key={title}
-              className="group relative w-full overflow-hidden rounded-2xl border border-green-100 bg-white shadow-[0_4px_18px_rgba(20,83,45,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-green-200 hover:shadow-[0_12px_28px_rgba(20,83,45,0.12)] sm:w-[calc(50%-10px)] xl:w-[calc(25%-15px)]"
+              className="group overflow-hidden rounded-lg border border-gray-200 bg-white transition duration-300 hover:border-green-800 hover:bg-green-800 hover:shadow-lg"
             >
-              {/* Bottom Image */}
-              <img
-                src={image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
-              />
+              <div className="h-28 overflow-hidden">
+                <img
+                  src={image}
+                  alt=""
+                  className="h-[calc(100%+6px)] w-full object-cover object-bottom"
+                />
+              </div>
 
-              {/* Content */}
-              <div className="relative z-10 px-5 pb-[26%] pt-6 text-center">
-
-                {/* Icon */}
-                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-green-200 bg-green-50 text-green-700 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-green-700 group-hover:text-white">
+              <div className="min-h-[170px] p-6">
+                <div className="flex items-start gap-3">
                   <Icon
-                    className="h-5 w-5"
+                    size={24}
                     strokeWidth={1.6}
+                    className="mt-0.5 shrink-0 text-green-800 transition-colors group-hover:text-white"
                     aria-hidden="true"
                   />
-                </span>
-
-                {/* Title */}
-                <h3 className="mt-3 text-[17px] font-bold leading-snug text-green-950">
-                  {title}
-                </h3>
-
-                {/* Description */}
-                <p className="mt-3.5 text-sm font-medium leading-relaxed text-gray-700">
-                  {text}
-                </p>
+                  <h3 className="text-lg font-semibold leading-snug text-gray-900 transition-colors group-hover:text-white">
+                    {title}
+                  </h3>
+                </div>
+                <p className="mt-4 text-[15px] leading-7 text-gray-600 transition-colors group-hover:text-green-50">{text}</p>
               </div>
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
