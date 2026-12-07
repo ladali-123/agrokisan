@@ -1,4 +1,3 @@
-
 import { Sprout, ShieldCheck, Lightbulb, Award, Handshake } from "lucide-react";
 import about from "../assets/about.png";
 
@@ -47,14 +46,9 @@ const VALUES = [
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="scroll-mt-[89px] overflow-hidden bg-white"
-    >
+    <section id="about" className="scroll-mt-[89px] overflow-hidden bg-white">
       {/* ABOUT AGROKISAN */}
-      <div className="mx-auto grid max-w-[1600px] items-center gap-14 px-8 py-16 sm:px-12 lg:grid-cols-2
-       lg:gap-20 lg:px-16 lg:py-20 xl:px-24 2xl:px-28">
-
+      <div className="mx-auto grid max-w-[1600px] items-center gap-14 px-6 py-16 sm:px-14 lg:grid-cols-2 lg:gap-24 lg:px-24 lg:py-20 xl:px-32 2xl:px-40">
         {/* LEFT CONTENT */}
         <div>
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-green-700">
@@ -91,29 +85,24 @@ export default function About() {
       </div>
 
       {/* OUR VALUES */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-lime-50">
-
+      <div className="relative overflow-hidden bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50">
         {/* Background Decoration */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[40px]
-         border-green-800/[0.04]" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[40px] border-amber-700/[0.05]" />
 
-        <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full border-[35px]
-         border-lime-600/[0.05]" />
+        <div className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full border-[35px] border-orange-600/[0.05]" />
 
-        <div className="relative mx-auto max-w-[1600px] px-8 py-12 sm:px-12 lg:px-20
-         lg:py-14 xl:px-28 2xl:px-32">
-
+        <div className="relative mx-auto max-w-[1600px] px-6 py-12 sm:px-14 lg:px-24 lg:py-14 xl:px-32 2xl:px-40">
           {/* SECTION HEADING */}
           <div className="mb-9">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-green-700">
               What Drives Us
             </p>
 
-            <h2 className="text-3xl font-bold text-green-550 sm:text-4xl">
+            <h2 className="text-3xl font-bold text-green-900 sm:text-4xl">
               Our Values
             </h2>
 
-            <span className="mt-3 block h-1 w-20 rounded-full bg-gradient-to-r from-green-400 to-lime-500" />
+            <span className="mt-3 block h-1 w-20 rounded-full bg-gradient-to-r from-green-600 to-lime-500" />
 
             <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
               The principles that guide our work, shape our partnerships and
