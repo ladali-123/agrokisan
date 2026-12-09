@@ -1,29 +1,68 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import logo from "../assets/logo.png";
 
 const NAV_ITEMS = [
+  { label: "Home", to: "/" },
   { label: "Company", to: "/about" },
-  { label: "Solutions", to: "/solutions" },
+  {
+    label: "Solutions",
+    to: "/solutions",
+    children: [
+      {
+        label: "Post harvest value chain",
+        to: "/solutions/post-harvest-value-chain",
+      },
+      {
+        label: "Precision farming solutions",
+        to: "/solutions/precision-farming",
+      },
+    ],
+  },
   { label: "Our Brand", to: "/brand" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState(null);
+
+  const navRef = useRef(null);
   const { pathname } = useLocation();
 
+  // Escape key par menu close
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setSubOpen(null);
+      }
     };
 
     document.addEventListener("keydown", onKey);
 
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
+  // Outside click par dropdown close
+  useEffect(() => {
+    const onClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setSubOpen(null);
+      }
+    };
+
+    document.addEventListener("mousedown", onClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, []);
+
+  // Mobile menu open hone par background scroll lock
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
 
@@ -32,7 +71,16 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const close = () => setOpen(false);
+  // Route change par dropdown close
+  useEffect(() => {
+    setSubOpen(null);
+    setOpen(false);
+  }, [pathname]);
+
+  const close = () => {
+    setOpen(false);
+    setSubOpen(null);
+  };
 
   const topLinkCls = (isActive) =>
     `flex w-full items-center justify-between gap-1 rounded-lg px-3 py-3 text-left text-[15px] font-medium transition-colors hover:text-green-800
@@ -47,6 +95,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b-[3px] border-green-800 bg-white shadow-sm">
         <nav
+          ref={navRef}
           className="flex h-[86px] w-full items-center justify-between pl-9 pr-11 sm:pl-11 sm:pr-[52px] xl:pl-[60px] xl:pr-[100px] 2xl:pr-[132px]"
           aria-label="Main"
         >
@@ -66,6 +115,7 @@ export default function Navbar() {
 
           {/* Mobile Hamburger */}
           <button
+            type="button"
             className="flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 xl:hidden"
             aria-label="Open menu"
             aria-expanded={open}
@@ -106,6 +156,7 @@ export default function Navbar() {
           >
             {/* Close Button */}
             <button
+              type="button"
               className="mb-2 ml-auto flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 xl:hidden"
               aria-label="Close menu"
               onClick={close}
@@ -124,20 +175,100 @@ export default function Navbar() {
 
             {/* Navigation Links */}
             <ul className="flex flex-col gap-0.5 xl:flex-row xl:items-center xl:gap-1">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    onClick={close}
-                    aria-current={
-                      pathname === item.to ? "page" : undefined
-                    }
-                    className={topLinkCls(pathname === item.to)}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const hasChildren = !!item.children;
+
+                const isChildActive =
+                  hasChildren &&
+                  item.children.some(
+                    (child) =>
+                      pathname === child.to ||
+                      pathname.startsWith(child.to + "/")
+                  );
+
+                const isActive =
+                  pathname === item.to || isChildActive;
+
+                const isSubOpen = subOpen === item.label;
+
+                if (!hasChildren) {
+                  return (
+                    <li key={item.label}>
+                      <Link
+                        to={item.to}
+                        onClick={close}
+                        aria-current={
+                          pathname === item.to ? "page" : undefined
+                        }
+                        className={topLinkCls(
+                          pathname === item.to
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={item.label} className="relative">
+                    <button
+                      type="button"
+                      aria-haspopup="true"
+                      aria-expanded={isSubOpen}
+                      onClick={() =>
+                        setSubOpen(
+                          isSubOpen ? null : item.label
+                        )
+                      }
+                      className={topLinkCls(isActive)}
+                    >
+                      {item.label}
+
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-200 ${
+                          isSubOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {/* Submenu */}
+                    <ul
+                      className={`${
+                        isSubOpen ? "block" : "hidden"
+                      }
+                        mt-0.5 flex flex-col gap-0.5 border-l-2 border-green-800/30 pl-3
+                        xl:absolute xl:left-0 xl:top-full xl:mt-2 xl:min-w-[260px] xl:rounded-xl xl:border xl:border-gray-100 xl:bg-white xl:p-2 xl:shadow-lg`}
+                    >
+                      {item.children.map((child) => {
+                        const childActive =
+                          pathname === child.to ||
+                          pathname.startsWith(child.to + "/");
+
+                        return (
+                          <li key={child.label}>
+                            <Link
+                              to={child.to}
+                              onClick={close}
+                              aria-current={
+                                childActive ? "page" : undefined
+                              }
+                              className={`block rounded-lg px-3 py-2.5 text-[14px] transition-colors hover:bg-green-700 hover:text-white ${
+                                childActive
+                                  ? "bg-green-50 font-semibold text-green-800"
+                                  : "text-gray-800"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              })}
             </ul>
 
             {/* Get in Touch Button */}
