@@ -1,3 +1,4 @@
+
 import { Sprout, ShieldCheck, Lightbulb, Award, Handshake } from "lucide-react";
 import about from "../assets/about.png";
 
@@ -111,14 +112,20 @@ export default function About() {
           </div>
 
           {/* VALUE CARDS */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 lg:gap-3">
             {VALUES.map((value, i) => {
               const Icon = value.icon;
 
               return (
                 <div
                   key={value.title}
-                  className="group relative overflow-hidden rounded-xl border border-green-700/30 bg-gradient-to-br from-green-800 to-green-950 p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-green-900/20"
+                  className={`group relative flex h-full flex-col overflow-hidden rounded-xl border border-green-700/30 bg-gradient-to-br from-green-800 to-green-950 p-6 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-green-900/20 ${
+                    i < 3
+                      ? "lg:col-span-2"
+                      : i === 3
+                        ? "lg:col-span-2 lg:col-start-2"
+                        : "lg:col-span-2 lg:col-start-4"
+                  }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-lime-300/15 text-lime-300 transition-all duration-300 group-hover:bg-lime-300 group-hover:text-green-950">
